@@ -1,0 +1,10 @@
+# Banco de dados e configurações locais
+db.php
+
+# Scripts de instalação (Segurança)
+setup.admin.php
+atualizar_db.php
+
+# Arquivos do Sistema Operacional
+.DS_Store
+Thumbs.db

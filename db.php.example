@@ -1,0 +1,4 @@
+$host = 'localhost';
+$user = 'seu_usuario'; 
+$pass = 'sua_senha';     
+$db   = 'vendas_db';

@@ -1,0 +1,126 @@
+/* Fonte Moderna */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Courier+Prime&display=swap');
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #444444 0%, #2c3e50 100%);
+    --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    
+    /* Cores do Tema Dark */
+    --bg-color: #000000;
+    --card-bg: #121212;
+    --input-bg: #1f1f1f;
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --border-color: #444444;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+h2, h3, h4, h5 { color: #ffffff; font-weight: 600; }
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    overflow: hidden; 
+}
+
+.form-label { color: #ffffff !important; }
+
+.form-control, .form-select {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: #fff;
+    border-radius: 15px;
+    padding: 12px;
+}
+
+::placeholder { color: #bbbbbb !important; opacity: 1; }
+
+.form-control:focus, .form-select:focus {
+    background-color: #2a2a2a;
+    border-color: #764ba2;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(118, 75, 162, 0.3);
+}
+
+/* TABELAS */
+.table { --bs-table-bg: transparent; --bs-table-color: var(--text-main); border-color: var(--border-color); margin-bottom: 0; }
+.table thead th { background-color: #1f1f1f !important; color: #ffffff !important; border-bottom: 2px solid #666; padding: 15px; white-space: nowrap; }
+.table tbody td { color: #e0e0e0 !important; border-bottom: 1px solid #333; padding: 15px; vertical-align: middle; }
+.table-hover tbody tr:hover td { background-color: #2c2c2c !important; color: #ffffff !important; }
+
+/* BOTÕES */
+.btn-custom-primary { background: var(--primary-gradient); border: none; color: white; border-radius: 30px; padding: 10px 25px; font-weight: 600; }
+.btn-custom-secondary { background: var(--secondary-gradient); color: white; border: 1px solid #555; border-radius: 30px; padding: 10px 20px; font-weight: 600; }
+.btn-custom-success { background: var(--success-gradient); border: none; color: white; border-radius: 30px; font-weight: 600; }
+.alert-info { background-color: #0f3d4e; color: #5bc0de; border: 1px solid #1a5c75; }
+.alert-success { background-color: #0f3d1f; color: #5be885; border: 1px solid #1a6b32; }
+
+/* Esconde o cupom na tela normal do computador/celular */
+#area-impressao { display: none; }
+
+/* =========================================
+   IMPRESSÃO (CORRIGIDO PARA SÓ SAIR O CUPOM)
+   ========================================= */
+@media print {
+    /* 1. Oculta TUDO que não for o cupom */
+    body * {
+        visibility: hidden; 
+    }
+    
+    /* Oculta completamente o container principal para não ocupar espaço */
+    .container, .header, .btn, .alert, form, .card {
+        display: none !important;
+    }
+
+    /* 2. Configura a página para branco */
+    body {
+        background-color: #fff !important;
+        background-image: none !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* 3. Exibe e posiciona o Cupom */
+    #area-impressao, #area-impressao * {
+        visibility: visible !important; /* Torna visível */
+        display: block !important;      /* Garante que ocupe espaço */
+    }
+
+    #area-impressao {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 10px;
+        background-color: white !important;
+        color: black !important;
+    }
+
+    /* Estilo do Cupom no Papel */
+    .cupom-wrapper {
+        width: 100% !important;
+        max-width: 80mm !important; /* Largura padrão de impressora térmica (80mm) */
+        margin: 0 auto;
+        border: 1px solid #000;
+        padding: 10px;
+        text-align: center;
+        font-family: 'Courier Prime', monospace; /* Fonte tipo máquina de escrever */
+    }
+    
+    .cupom-row {
+        display: flex !important;
+        justify-content: space-between;
+        width: 100%;
+    }
+}
